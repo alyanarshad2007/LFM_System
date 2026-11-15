@@ -13,6 +13,7 @@ class Item {
     int reporterId = 0;
 
 public:
+    // Constructor
     Item() = default;
     //Default status of each item is OPEN
     Item(int itemId, ItemType type, std::string title, std::string description, Category category, 
