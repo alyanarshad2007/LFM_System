@@ -1,0 +1,611 @@
+:root {
+    --ink: #1d2433;
+    --ink-soft: #5b6475;
+    --line: #e3e6ec;
+    --bg: #f5f6f9;
+    --card: #ffffff;
+    --brand: #1f5eff;
+    --brand-dark: #1747c4;
+    --brand-soft: #e8efff;
+    --green: #15803d;
+    --green-soft: #e3f6e9;
+    --amber: #a16207;
+    --amber-soft: #fdf3d8;
+    --red: #b91c1c;
+    --red-soft: #fde6e6;
+    --cyan: #0e7490;
+    --cyan-soft: #ddf4f8;
+    --grey-soft: #eceef2;
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    font-size: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1, h2, h3 {
+    margin: 0 0 12px;
+    line-height: 1.25;
+}
+
+/* ---------- buttons, inputs ---------- */
+
+.btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+}
+
+.btn:hover {
+    background: var(--grey-soft);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn.primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background: var(--brand-dark);
+}
+
+.btn.success {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+
+.btn.danger {
+    color: var(--red);
+    border-color: #f2c4c4;
+}
+
+.btn.ghost {
+    background: transparent;
+}
+
+.btn.small {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn.wide {
+    width: 100%;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+}
+
+input, select, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ---------- login ---------- */
+
+.login-screen {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+}
+
+.login-art {
+    background: var(--brand);
+    color: #fff;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-art h1 {
+    font-size: 40px;
+    margin-top: 40px;
+}
+
+.login-art p {
+    font-size: 18px;
+    opacity: 0.9;
+    max-width: 440px;
+}
+
+.art-points {
+    list-style: none;
+    padding: 0;
+    margin-top: 24px;
+}
+
+.art-points li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+}
+
+.art-points li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+}
+
+.login-card {
+    align-self: center;
+    justify-self: center;
+    width: min(400px, 90%);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.hint {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 16px;
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--grey-soft);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #fff;
+    color: var(--ink);
+}
+
+/* ---------- top bar ---------- */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.brand.big {
+    font-size: 22px;
+}
+
+.brand-mark {
+    background: var(--brand);
+    color: #fff;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 13px;
+}
+
+.login-art .brand-mark {
+    background: #fff;
+    color: var(--brand);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 28px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.nav {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.nav button {
+    border: none;
+    background: transparent;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+}
+
+.nav button:hover {
+    background: var(--grey-soft);
+}
+
+.nav button.active {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.nav .count {
+    background: var(--red);
+    color: #fff;
+    border-radius: 10px;
+    padding: 1px 7px;
+    font-size: 12px;
+    margin-left: 6px;
+}
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+/* ---------- page ---------- */
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px;
+}
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.page-head p {
+    margin: 0;
+    color: var(--ink-soft);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat .label {
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat .value {
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.notice {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.notice.good {
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+.notice.info {
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+}
+
+.notice .btn {
+    margin-left: auto;
+}
+
+/* ---------- pills ---------- */
+
+.pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--grey-soft);
+    color: var(--ink-soft);
+}
+
+.pill.REPORTED, .pill.PENDING {
+    background: var(--amber-soft);
+    color: var(--amber);
+}
+
+.pill.MATCHED {
+    background: var(--cyan-soft);
+    color: var(--cyan);
+}
+
+.pill.CLAIMED, .pill.ACCEPTED {
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+.pill.REJECTED {
+    background: var(--red-soft);
+    color: var(--red);
+}
+
+.pill.LOST {
+    background: var(--red-soft);
+    color: var(--red);
+}
+
+.pill.FOUND {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+/* ---------- tables ---------- */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+td .muted {
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--ink-soft);
+    padding: 40px 20px;
+}
+
+/* ---------- report form ---------- */
+
+.type-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.type-option {
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    cursor: pointer;
+    background: #fff;
+    text-align: left;
+    font: inherit;
+}
+
+.type-option b {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.type-option span {
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.type-option.active {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+}
+
+/* ---------- match / claim cards ---------- */
+
+.pair {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.pair .side {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.pair .side h3 {
+    font-size: 16px;
+    margin: 8px 0 6px;
+}
+
+.pair .side p {
+    margin: 4px 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.pair .arrow {
+    align-self: center;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.score {
+    display: block;
+    font-size: 22px;
+    color: var(--brand);
+}
+
+.card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    gap: 12px;
+}
+
+.card-foot .actions {
+    display: flex;
+    gap: 8px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.toolbar input {
+    margin: 0;
+    width: 240px;
+}
+
+/* ---------- toast ---------- */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    z-index: 20;
+}
+
+.toast.error {
+    background: var(--red);
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 800px) {
+    .login-screen {
+        grid-template-columns: 1fr;
+    }
+
+    .login-art {
+        padding: 32px;
+    }
+
+    .login-art h1 {
+        font-size: 28px;
+        margin-top: 20px;
+    }
+
+    .grid.cols-3, .grid.cols-2, .pair {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+    }
+
+    .page {
+        padding: 16px;
+    }
+}
+
+.nowrap {
+    white-space: nowrap;
+}
