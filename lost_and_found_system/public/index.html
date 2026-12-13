@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost &amp; Found Portal</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<section id="login-screen" class="login-screen">
+    <div class="login-art">
+        <div class="brand big"><span class="brand-mark">L&amp;F</span> Lost &amp; Found</div>
+        <h1>Lost something on campus?</h1>
+        <p>Report it once. When someone hands in a matching item, only you get to see it.</p>
+        <ul class="art-points">
+            <li>No more lost-item email spam</li>
+            <li>Found items stay private to their likely owners</li>
+            <li>Every claim is checked by an admin</li>
+        </ul>
+    </div>
+
+    <div class="login-card">
+        <div class="tabs" id="login-tabs">
+            <button class="tab active" data-mode="STUDENT">Student</button>
+            <button class="tab" data-mode="ADMIN">Admin</button>
+            <button class="tab" data-mode="REGISTER">Register</button>
+        </div>
+
+        <form id="login-form">
+            <h2 id="login-title">Student login</h2>
+            <label>Username <input name="username" autocomplete="username" required></label>
+            <label id="fullname-row" class="hidden">Full name <input name="full_name"></label>
+            <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+            <button class="btn primary wide" type="submit" id="login-button">Log in</button>
+            <p class="hint">Demo: <b>alyan / 1234</b>, <b>ebad / 1234</b>, admin <b>admin / admin123</b></p>
+        </form>
+    </div>
+</section>
+
+<!-- MAIN APP -->
+<section id="app-screen" class="hidden">
+    <header class="topbar">
+        <div class="brand"><span class="brand-mark">L&amp;F</span> Lost &amp; Found</div>
+        <nav id="nav" class="nav"></nav>
+        <div class="user-box">
+            <span id="user-name"></span>
+            <span id="user-role" class="pill"></span>
+            <button class="btn ghost small" id="logout-button">Log out</button>
+        </div>
+    </header>
+
+    <main id="page" class="page"></main>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
